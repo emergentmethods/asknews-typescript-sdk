@@ -3,6 +3,9 @@ on:
   push:
     tags:
       - '*'
+permissions:
+  id-token: write
+  contents: read
 jobs:
   publish:
     name: Publish
@@ -13,11 +16,9 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
       - name: Install packages
         run: npm i
       - name: Publish
-        uses: JS-DevTools/npm-publish@v3
-        with:
-          token: ${{ secrets.NPM_TOKEN }}
-          access: public
+        run: npm publish --access public
